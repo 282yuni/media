@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>7일 100만 원 작전판</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a straight-talking work plan; numbers first, no hype.
+   IDEA: the studio's own card-news style — big black Korean type with a yellow highlighter swipe — turned into a 7-day ledger.
+   PICTURE: a huge highlighted progress meter toward ₩1,000,000 beside the real portfolio cards.
+   COLOUR and TYPE: white, ink #151515, highlighter #ffe46b, one green #138a52 for money received; Noto Sans KR 900/700/400.
+   LAYOUT: meter + cards first, then math, day plan, ledger, copy-ready texts; stacks under 760px. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#151515,#f1f1f1);--mut:light-dark(#666,#a5a5a5);--line:light-dark(#e6e6e6,#2b2b2b);--soft:light-dark(#f6f6f4,#1b1b1b);--hi:#ffe46b;--hiink:#151515;--go:light-dark(#138a52,#4fd48d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.08;font-weight:900;margin:0 0 12px;text-wrap:balance}
+h2{font-size:clamp(26px,3vw,34px);line-height:1.15;font-weight:900;margin:0 0 8px;text-wrap:balance}
+h3{font-size:18px;margin:0 0 6px}
+.mark{background:linear-gradient(transparent 12%,var(--hi) 12%,var(--hi) 92%,transparent 92%);color:var(--hiink);padding:0 .12em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.lead{font-size:17px;color:var(--mut);max-width:60ch;margin:0 0 20px}
+nav.scroll{display:flex;gap:6px;white-space:nowrap;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);font-size:14px}
+nav a{color:var(--ink);text-decoration:none;padding:8px 12px;border-radius:99px;background:var(--soft)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;background:var(--bg);z-index:5}}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);align-items:center}
+.meter{margin:8px 0 18px}
+.big{font-size:clamp(40px,7vw,76px);font-weight:900;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.big small{font-size:.32em;color:var(--mut);font-weight:700;margin-left:8px}
+.track{height:28px;border:3px solid var(--ink);border-radius:6px;margin-top:14px;overflow:hidden;background:var(--bg)}
+.fill{height:100%;background:var(--hi);width:0;transition:width .6s}
+.ticks{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-top:4px;font-variant-numeric:tabular-nums}
+.facts{display:flex;gap:10px;flex-wrap:wrap}
+.fact{background:var(--soft);border-radius:10px;padding:10px 14px;font-size:14px}
+.fact b{display:block;font-size:20px;font-weight:900}
+.stack3{position:relative;aspect-ratio:1/1.05;max-width:460px;width:100%;justify-self:center}
+.stack3 img{position:absolute;width:72%;border-radius:10px;box-shadow:0 18px 40px -18px #0007;border:1px solid var(--line)}
+.stack3 img:nth-child(1){left:0;top:8%;transform:rotate(-6deg)}
+.stack3 img:nth-child(2){left:14%;top:2%;transform:rotate(2deg)}
+.stack3 img:nth-child(3){right:0;top:14%;transform:rotate(7deg)}
+.cap{font-size:13px;color:var(--mut);text-align:center;margin-top:6px}
+.soft{background:var(--soft)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:18px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mut);font-weight:700}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.path{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.seg{display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:10px;align-items:center;font-size:14px}
+.bar{height:22px;background:var(--hi);border-radius:4px;color:var(--hiink);font-size:12px;font-weight:700;padding:0 8px;display:flex;align-items:center;white-space:nowrap;overflow:hidden}
+.days{display:flex;flex-direction:column;gap:12px}
+.day{display:grid;grid-template-columns:110px minmax(0,1fr) minmax(0,1fr);gap:16px;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+.day.today{border:3px solid var(--ink)}
+.day .d{font-weight:900;font-size:22px;line-height:1.1}
+.day .d small{display:block;font-size:13px;font-weight:400;color:var(--mut)}
+.day ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px;font-size:15px}
+.day h4{margin:0 0 6px;font-size:13px;color:var(--mut)}
+.day label{display:flex;gap:8px;align-items:flex-start;cursor:pointer}
+.day input{width:20px;height:20px;margin-top:3px;flex:none;accent-color:#151515}
+.day .done-by{color:var(--go);font-weight:700}
+.ledger form{display:grid;grid-template-columns:130px minmax(0,1fr) minmax(0,1fr) 130px auto;gap:8px;margin-bottom:12px}
+.ledger input,.ledger select{border:1px solid var(--line);border-radius:8px;padding:9px 10px;background:var(--bg);font-size:16px;min-height:44px}
+.btn{min-height:44px;padding:0 18px;border-radius:10px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:700;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink)}
+.x{border:0;background:none;color:var(--mut);cursor:pointer;min-width:36px;min-height:36px}
+.copy{display:flex;flex-direction:column;gap:12px}
+details.c{border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+details.c summary{padding:16px 18px;font-weight:700;cursor:pointer;display:flex;justify-content:space-between;gap:10px}
+details.c summary span{color:var(--mut);font-weight:400;font-size:14px}
+details.c pre{margin:0;padding:0 18px 12px;white-space:pre-wrap;font:15px/1.7 "Noto Sans KR",sans-serif}
+details.c .row{padding:0 18px 16px}
+.gal{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.gal img{flex:none;width:min(260px,70vw);aspect-ratio:1;border-radius:10px;border:1px solid var(--line);scroll-snap-align:start}
+.note{font-size:13px;color:var(--mut)}
+.warn{border-left:4px solid var(--hi);padding:4px 0 4px 14px;margin:16px 0}
+a{color:inherit}
+pre,.scroll{overflow-x:auto}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.stack3{max-width:340px}.day{grid-template-columns:1fr;gap:10px}.ledger form{grid-template-columns:1fr 1fr}.ledger form .w{grid-column:1/-1}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){.fill{transition:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<nav class="scroll"><a href="#plan">계산</a><a href="#week">7일 일정</a><a href="#ledger">매출 장부</a><a href="#texts">바로 쓸 문구</a><a href="#works">포트폴리오</a></nav>
+
+<section class="band"><div class="wrap hero">
+  <div>
+    <h1>7일 안에 <span class="mark">100만 원</span>, 카드뉴스 공방으로 번다</h1>
+    <p class="lead">건당 1만 원짜리 편집으로는 일주일에 100건을 해야 해요. 그래서 <b>이미 만들고 있는 카드뉴스와 숏폼</b>을 소상공인용 <b>월 구독</b>으로 팝니다. 구독 2곳과 패키지 1곳이면 목표에 닿아요.</p>
+    <div class="meter">
+      <div class="big" id="sum">0원<small>/ 1,000,000원</small></div>
+      <div class="track" role="progressbar" aria-label="목표 달성률" aria-valuemin="0" aria-valuemax="100" id="track"><div class="fill" id="fill"></div></div>
+      <div class="ticks"><span>0</span><span>25만</span><span>50만</span><span>75만</span><span>100만</span></div>
+    </div>
+    <div class="facts">
+      <div class="fact">오늘<b id="dday">1일차</b></div>
+      <div class="fact">기간<b>12/6 ~ 12/12</b></div>
+      <div class="fact">상품명<b>한장공방</b></div>
+    </div>
+  </div>
+  <div>
+    <div class="stack3"><img src="cards/05.jpg" alt="카드뉴스 5번 장"><img src="cards/03.jpg" alt="카드뉴스 3번 장: 텀블러 고무패킹"><img src="cards/01.jpg" alt="카드뉴스 표지: 우리 집에서 제일 안 씻는 곳 7군데"></div>
+    <p class="cap">포트폴리오 1호: 이미 만들어 둔 「제일 안 씻는 곳 7군데」 9장</p>
+  </div>
+</div></section>
+
+<section class="band soft" id="plan"><div class="wrap">
+  <h2>왜 이 상품인지: 단가 계산</h2>
+  <p class="lead">크몽 기준으로 숏폼 편집은 1만~3만 원대, 카드뉴스는 장당 5천~3만 원대, 주 3회 SNS 운영 대행은 월 49만 원 선이에요(판매자 등록가, 시장 평균 아님). 바닥 단가 경쟁은 피하고, 운영 대행보다 싸게 팝니다.</p>
+  <div class="grid2">
+    <div class="card">
+      <h3>가격표</h3>
+      <table class="stack"><thead><tr><th>상품</th><th>구성</th><th class="n">가격</th></tr></thead><tbody>
+        <tr><td>맛보기</td><td>카드뉴스 1세트(5~9장) 또는 숏폼 1편</td><td class="n">19,000원</td></tr>
+        <tr><td>스탠다드</td><td>한 달 카드뉴스 4세트 + 숏폼 4편</td><td class="n">190,000원</td></tr>
+        <tr><td>운영 대행</td><td>주 3회 제작 + 올릴 문구·해시태그, 월 1회 성과 정리</td><td class="n">390,000원</td></tr>
+      </tbody></table>
+      <p class="note">플랫폼 수수료는 크몽에서 직접 확인해 주세요. 결제 수수료 4.5%를 구매자가 낸다는 안내가 있었어요.</p>
+    </div>
+    <div class="card">
+      <h3>100만 원 경로</h3>
+      <div class="path" id="path"></div>
+      <p class="note">맛보기는 후기와 구독 전환용이에요. 돈은 구독에서 나와요.</p>
+    </div>
+  </div>
+  <p class="warn">이건 계획이에요. 수요 규모를 보여 주는 자료는 찾지 못했어요. 첫 3일 문의 수를 보고 가격과 채널을 바꿉니다.</p>
+</div></section>
+
+<section class="band" id="week"><div class="wrap">
+  <h2>7일 일정</h2>
+  <p class="lead">바로(Claude)는 되돌릴 수 있는 일을 먼저 해 두고, 가입·발송·결제처럼 되돌릴 수 없는 일은 당신에게 넘겨요. 체크하면 이 페이지에 저장돼요.</p>
+  <div class="days" id="days"></div>
+</div></section>
+
+<section class="band soft ledger" id="ledger"><div class="wrap">
+  <h2>매출 장부</h2>
+  <p class="lead">들어온 돈을 적으면 위의 게이지가 채워져요. 지금은 0원이에요.</p>
+  <form id="lf">
+    <input type="date" id="lDate" aria-label="날짜" required>
+    <input id="lWho" placeholder="손님 (예: OO카페)" aria-label="손님" required>
+    <select id="lItem" aria-label="상품"><option>맛보기</option><option>스탠다드</option><option>운영 대행</option><option>기타</option></select>
+    <input id="lAmt" inputmode="numeric" placeholder="금액(원)" aria-label="금액" required>
+    <button class="btn w">추가</button>
+  </form>
+  <div class="scroll"><table class="stack"><thead><tr><th>날짜</th><th>손님</th><th>상품</th><th class="n">금액</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+  <p class="note" id="saveNote">이 브라우저에 저장돼요.</p>
+</div></section>
+
+<section class="band" id="texts"><div class="wrap">
+  <h2>바로 쓸 문구</h2>
+  <p class="lead">바로가 써 둔 초안이에요. 복사해서 고쳐 쓰세요. 실제 후기나 실적은 넣지 않았어요.</p>
+  <div class="copy" id="copy"></div>
+</div></section>
+
+<section class="band soft" id="works"><div class="wrap">
+  <h2>포트폴리오</h2>
+  <p class="lead">크몽 상세 이미지와 영업 메일에 그대로 쓸 수 있어요. 옆으로 넘겨 보세요.</p>
+  <div class="gal" id="gal" tabindex="0" aria-label="카드뉴스 9장"></div>
+  <p class="note" style="margin-top:16px">조사 출처: <a href="https://kmong.com/gig/760045">크몽 숏폼 편집</a> · <a href="https://kmong.com/gig/629692">크몽 릴스 기획 숏폼</a> · <a href="https://kmong.com/gig/423568">크몽 SNS 운영 대행</a> · <a href="https://kmong.com/gig/244598">크몽 카드뉴스</a> · <a href="https://www.albamon.com/jobs/detail/118193402">알바몬 숏폼 편집 공고</a></p>
+</div></section>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const won=n=>Number(n||0).toLocaleString('ko-KR')+'원';
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const START=new Date(2026,11,6);
+const GOAL=1000000;
+
+const PATH=[['운영 대행 A',390000],['운영 대행 B',390000],['스탠다드 1곳',190000],['맛보기 2건',38000]];
+$('#path').innerHTML=PATH.map(([n,v])=>`<div class="seg"><div class="bar" style="width:${Math.max(18,v/390000*100)}%">${esc(n)}</div><span style="text-align:right;font-variant-numeric:tabular-nums">${won(v)}</span></div>`).join('')+`<div class="seg"><b>합계</b><b style="text-align:right">${won(PATH.reduce((a,b)=>a+b[1],0))}</b></div>`;
+
+const DAYS=[
+ {t:'상품 만들기',ai:['시장 조사: 크몽·알바몬 단가 비교','상품 결정과 가격표','작전판(이 페이지)과 포트폴리오 정리','크몽 등록 문구, 스레드 홍보 글, 블로그 글, 영업 메일 초안'],me:['크몽 전문가 가입하고 상품 올리기 (심사 대기 생길 수 있음)','정산받을 계좌 등록']},
+ {t:'알리기',ai:['영업 대상 20곳 찾기: 공개된 문의 메일이 있는 소상공인·1인 브랜드만','곳마다 다르게 쓴 영업 메일을 Gmail 초안으로 저장'],me:['스레드에 「무료 체험 3곳 모집」 글 올리기','초안 확인 후 발송 승인']},
+ {t:'체험 제작',ai:['무료 체험 신청 3곳 카드뉴스 제작','숏폼 샘플 1편 (영상 생성은 비용이 들어서 먼저 물어봄)'],me:['결과물 보고 피드백','체험 고객에게 결과물 전달']},
+ {t:'첫 주문',ai:['문의 메일 매일 아침 확인하고 답장 초안','주문 들어오면 요청서 양식으로 정리해서 제작'],me:['크몽 문의 답장 (앱 알림 확인)','납품']},
+ {t:'구독 전환',ai:['체험 고객별 구독 제안 메시지 작성','블로그 2편째'],me:['제안 메시지 보내기','후기 요청']},
+ {t:'후속',ai:['답 없는 영업처에 후속 메일 초안','문의 수 보고 가격·채널 조정안'],me:['후속 메일 승인','장부 입력']},
+ {t:'정산',ai:['7일 결과 정리: 매출, 문의 수, 전환율','다음 주 계획'],me:['정산 확인','계속할지 결정']}
+];
+const DONE_AI0=4;
+let st={checks:{},orders:[]};
+try{st={...st,...JSON.parse(localStorage.getItem('c7')||'{}')}}catch(e){}
+function persist(){try{localStorage.setItem('c7',JSON.stringify(st))}catch(e){}}
+
+function dayIdx(){return Math.floor((new Date().setHours(0,0,0,0)-START.getTime())/864e5)}
+function renderDays(){
+  const t=dayIdx();
+  $('#dday').textContent=t<0?'시작 전':t>6?'종료':`${t+1}일차`;
+  $('#days').innerHTML=DAYS.map((d,i)=>{const dt=new Date(START.getTime()+i*864e5);
+    const li=(arr,who)=>arr.map((x,j)=>{const k=`${i}-${who}-${j}`;const on=st.checks[k]??(i===0&&who==='ai');return `<li><label><input type="checkbox" data-k="${k}" ${on?'checked':''}><span>${esc(x)}${i===0&&who==='ai'?' <span class="done-by">완료</span>':''}</span></label></li>`}).join('');
+    return `<div class="day${i===t?' today':''}"><div class="d">${i+1}일차<small>${dt.getMonth()+1}/${dt.getDate()} (${'일월화수목금토'[dt.getDay()]}) · ${esc(d.t)}</small></div><div><h4>바로가 할 일</h4><ul>${li(d.ai,'ai')}</ul></div><div><h4>당신이 할 일</h4><ul>${li(d.me,'me')}</ul></div></div>`}).join('');
+}
+$('#days').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;st.checks[k]=e.target.checked;persist();save()});
+
+function renderLedger(){
+  const o=[...st.orders].sort((a,b)=>a.date.localeCompare(b.date));
+  $('#rows').innerHTML=o.length?o.map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.who)}</td><td>${esc(x.item)}</td><td class="n">${won(x.amt)}</td><td><button class="x" data-id="${esc(x.id)}" aria-label="삭제">✕</button></td></tr>`).join(''):'<tr><td colspan="5" class="note">아직 들어온 돈이 없어요. 첫 주문이 오면 여기에 적어 주세요.</td></tr>';
+  const sum=st.orders.reduce((a,b)=>a+Number(b.amt||0),0);
+  $('#sum').innerHTML=esc(won(sum))+'<small>/ 1,000,000원</small>';
+  const p=Math.min(100,sum/GOAL*100);$('#fill').style.width=p+'%';$('#track').setAttribute('aria-valuenow',String(Math.round(p)));
+}
+$('#lDate').value=ymd(new Date());
+$('#lf').addEventListener('submit',e=>{e.preventDefault();const amt=Number($('#lAmt').value.replace(/[^\d]/g,''));if(!amt)return;
+  st.orders.push({id:Math.random().toString(36).slice(2,9),date:$('#lDate').value,who:$('#lWho').value.trim(),item:$('#lItem').value,amt});
+  $('#lWho').value='';$('#lAmt').value='';persist();renderLedger();save()});
+$('#rows').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(!b)return;st.orders=st.orders.filter(x=>x.id!==b.dataset.id);persist();renderLedger();save()});
+
+const TEXTS=[
+ ['크몽 서비스 등록','제목·설명·패키지',`제목: 스레드·인스타 카드뉴스와 숏폼, 한 달 치를 한 번에 만들어 드립니다
+
+서비스 설명
+가게나 브랜드 SNS, 올릴 게 없어서 멈춰 있지 않나요?
+한장공방이 사람들이 저장하고 공유하는 카드뉴스와 숏폼을 만들어 드립니다.
+
+이런 분께 맞아요
+· 매일 올려야 하는 건 아는데 만들 시간이 없는 사장님
+· 디자인 외주는 비싸고, 직접 만들면 티가 나는 1인 브랜드
+· 스레드·인스타를 이제 막 시작한 분
+
+만드는 방식
+1. 요청서에 업종, 말하고 싶은 것, 참고 계정을 적어 주세요.
+2. 주제 3개를 먼저 제안드리고, 고르신 주제로 제작합니다.
+3. 첫 장에서 멈추게 하는 제목, 끝까지 넘기게 하는 구성을 씁니다.
+4. 올릴 때 쓸 본문 문구와 해시태그까지 같이 드립니다.
+
+패키지
+· 맛보기 19,000원: 카드뉴스 1세트(5~9장) 또는 숏폼 1편, 수정 2회, 2일
+· 스탠다드 190,000원: 한 달 카드뉴스 4세트 + 숏폼 4편, 수정 각 2회
+· 운영 대행 390,000원: 주 3회 제작 + 업로드 문구·해시태그 + 월 1회 성과 정리
+
+포트폴리오는 상세 이미지를 봐 주세요.`],
+ ['스레드 홍보 글','무료 체험 3곳 모집',`카드뉴스 무료로 만들어 드릴 가게 3곳 찾아요
+
+요즘 이런 카드뉴스 만들고 있는데
+(제일 안 씻는 곳 7군데 이미지 첨부)
+
+가게나 브랜드 하시는 분 중에
+SNS에 올릴 게 없어서 고민인 분 3곳만
+카드뉴스 1세트 무료로 만들어 드릴게요.
+
+조건은 하나예요.
+마음에 들면 솔직한 후기 한 줄만 남겨 주세요.
+
+댓글이나 DM으로 업종만 알려 주세요.`],
+ ['네이버 블로그 1편','검색 유입용',`제목: 가게 인스타 카드뉴스, 사장님이 직접 만들면 안 되는 3가지 이유
+
+1. 첫 장이 광고처럼 보이면 아무도 안 넘깁니다
+"신메뉴 출시!"보다 "우리 동네 사람들이 모르는 ○○ 3가지"가 저장됩니다. 첫 장은 가게 얘기가 아니라 손님이 궁금한 얘기여야 해요.
+
+2. 글자가 많으면 넘기다 멈춥니다
+한 장에 한 문장. 큰 글씨 두세 줄이면 충분합니다. 강조할 단어 하나에만 색을 칠하세요.
+
+3. 꾸준함이 디자인보다 중요합니다
+예쁜 카드 한 번보다, 평범한 카드 열두 번이 팔로워를 모읍니다. 그래서 한 달 치를 한 번에 만들어 두는 게 좋습니다.
+
+한장공방은 카드뉴스와 숏폼을 한 달 치씩 만들어 드려요. 1세트 맛보기는 19,000원입니다.
+문의: 크몽 「한장공방」 검색`],
+ ['영업 메일','곳마다 첫 문단만 바꿔 쓰기',`제목: [가게 이름] 인스타에 올릴 카드뉴스 한 세트, 먼저 만들어 봤습니다
+
+안녕하세요, 카드뉴스와 숏폼을 만드는 한장공방입니다.
+
+[가게 이름] 계정을 보다가 [최근 게시물에서 본 점: 예) 신메뉴 사진은 좋은데 설명이 짧아서 아쉬웠어요] 연락드립니다.
+
+이런 주제로 카드뉴스를 만들면 저장과 공유가 많이 나올 것 같아요.
+· [주제 1]
+· [주제 2]
+
+원하시면 1세트를 무료로 먼저 만들어 드릴게요. 마음에 드시면 그때 이어서 얘기 나눠요.
+제가 만든 카드뉴스 예시를 첨부합니다.
+
+한장공방 드림`],
+ ['구독 제안 메시지','체험 고객에게',`안녕하세요, 한장공방입니다. 보내 드린 카드뉴스 어떠셨어요?
+
+괜찮으셨다면 한 달 치를 한 번에 맡기시는 걸 추천드려요.
+· 스탠다드: 카드뉴스 4세트 + 숏폼 4편, 190,000원
+· 운영 대행: 주 3회 제작 + 올릴 문구까지, 390,000원
+
+이번 주 안에 시작하시면 첫 달 주제 회의를 30분 무료로 해 드려요.
+편하게 답 주세요.`]
+];
+$('#copy').innerHTML=TEXTS.map(([t,s,b],i)=>`<details class="c"${i===0?' open':''}><summary>${esc(t)}<span>${esc(s)}</span></summary><pre id="t${i}">${esc(b)}</pre><div class="row"><button class="btn ghost" data-copy="${i}">복사</button></div></details>`).join('');
+$('#copy').addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;try{await navigator.clipboard.writeText(TEXTS[b.dataset.copy][2]);b.textContent='복사됨'}catch(err){b.textContent='길게 눌러 직접 복사해 주세요'}setTimeout(()=>b.textContent='복사',1800)});
+
+$('#gal').innerHTML=[1,2,3,4,5,6,7,8,9].map(n=>`<img src="cards/0${n}.jpg" alt="카드뉴스 ${n}번 장" loading="lazy">`).join('');
+
+/* db sync (optional) */
+let ref=null,busy=false,again=false;
+async function save(){if(!ref)return;if(busy){again=true;return}busy=true;try{await ref.set(JSON.parse(JSON.stringify(st)))}catch(e){}busy=false;if(again){again=false;save()}}
+renderDays();renderLedger();
+(async()=>{const C=window.claude;if(!C||!C.use)return;
+  const [db,user]=await Promise.all([C.use('db'),C.use('user')]);
+  try{const id=user&&await user.id();if(!db||!id)return;ref=db.doc('data/users/'+id+'/c7');
+    const s=await ref.get();if(s.exists){const v=s.data();st={checks:{...(v.checks||{})},orders:[...(v.orders||[])].map(x=>({...x}))};persist();renderDays();renderLedger()}
+    $('#saveNote').textContent='내 계정에 저장돼요. 다른 기기에서도 보여요.';
+  }catch(e){ref=null}})();
+}
+</script>
+</body>
+</html>
