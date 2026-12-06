@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>바로 · 실행하는 AI 비서</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a calm work desk; direct, short Korean, no hype.
+   IDEA: a dispatcher's desk — chat is the order slip, actions become stamped job tickets, risky ones wait for your stamp.
+   PICTURE: the working chat itself, with yellow approval tickets as the one loud object.
+   COLOUR and TYPE: white ground, ink #101418, electric blue #2448ff for "doing", warm yellow #ffd84a only on approval tickets; IBM Plex Sans KR.
+   LAYOUT: header with the sense switch; chat column left, routines/notes/log rail right; stacks below 900px. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#101418,#e9edf3);--mut:light-dark(#5b6472,#9aa4b2);--line:light-dark(#e3e7ee,#262c36);--soft:light-dark(#f4f6fa,#171b22);--blue:light-dark(#2448ff,#7b93ff);--yel:#ffd84a;--yelink:#2a2200;--red:light-dark(#c1121f,#ff6b74)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+header{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:14px max(3vw,16px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto}
+.brand h1{font-size:22px;line-height:1.05;margin:0}
+.brand small{display:block;color:var(--mut);font-size:13px;font-weight:400}
+.sense{display:flex;align-items:center;gap:10px;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:6px 8px 6px 14px}
+.sense b{font-size:14px}
+.sw{position:relative;width:52px;height:30px;border-radius:99px;border:0;background:var(--line);transition:background .2s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0004;transition:transform .2s}
+.sw[aria-checked=true]{background:var(--blue)}.sw[aria-checked=true]::after{transform:translateX(22px)}
+.conn{font-size:13px;color:var(--mut);display:flex;gap:12px;flex-wrap:wrap}
+.conn i{font-style:normal;display:inline-flex;align-items:center;gap:5px}
+.conn i::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--line)}
+.conn i.on::before{background:#19a45b}
+main{display:grid;grid-template-columns:minmax(0,1fr) 360px;height:calc(100dvh - 63px)}
+#chat{display:flex;flex-direction:column;border-right:1px solid var(--line);min-height:0}
+#log{flex:1;overflow-y:auto;padding:24px max(3vw,16px);display:flex;flex-direction:column;gap:16px}
+.msg{max-width:720px;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg.me{align-self:flex-end;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:18px 18px 4px 18px}
+.msg.ai{align-self:flex-start}
+.msg.ai .who{font-size:13px;color:var(--mut);margin-bottom:4px}
+.msg.sys{align-self:center;font-size:13px;color:var(--mut);background:var(--soft);padding:4px 12px;border-radius:99px}
+.steps{display:flex;flex-direction:column;gap:6px;margin:6px 0}
+.step{font-size:14px;color:var(--mut);display:flex;gap:8px;align-items:baseline}
+.step::before{content:"▸";color:var(--blue)}
+.step.ok::before{content:"✓";color:#19a45b}.step.no::before{content:"✕";color:var(--red)}
+.ticket{background:var(--yel);color:var(--yelink);border-radius:14px;padding:16px;max-width:560px;box-shadow:0 8px 24px -12px #0006;white-space:normal}
+.ticket h3{margin:0 0 4px;font-size:16px}
+.ticket p{margin:0 0 10px;font-size:14px}
+.ticket label{display:block;font-size:13px;font-weight:600;margin-top:8px}
+.ticket input,.ticket textarea{width:100%;border:1px solid #0003;border-radius:8px;padding:8px 10px;background:#fffbe6;color:#1d1800;font-size:16px}
+.ticket textarea{min-height:120px;resize:vertical}
+.ticket .row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.ticket.done{opacity:.6}
+.btn{min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--bg)}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600}
+.ticket .btn{border-color:#0003;background:#fffbe6;color:#1d1800}.ticket .btn.pri{background:#101418;color:#fff;border-color:#101418}
+.empty{margin:auto;width:100%;max-width:620px;text-align:center;padding:24px 0}
+.empty h2{font-size:clamp(28px,4vw,40px);line-height:1.1;margin:0 0 8px;text-wrap:balance}
+.empty p{color:var(--mut);margin:0 0 20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chip{border:1px solid var(--line);background:var(--soft);border-radius:99px;padding:10px 16px;font-size:14px;min-height:44px;text-align:left}
+#f{display:flex;gap:8px;padding:12px max(3vw,16px) 16px;border-top:1px solid var(--line)}
+#q{flex:1;resize:none;border:1px solid var(--line);border-radius:14px;padding:11px 14px;font-size:16px;background:var(--soft);max-height:200px}
+aside{overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:28px;background:var(--soft)}
+aside h2{font-size:16px;margin:0 0 4px;display:flex;justify-content:space-between;align-items:center}
+aside .note{font-size:13px;color:var(--mut);margin:0 0 10px}
+.list{display:flex;flex-direction:column;gap:8px;list-style:none;margin:0;padding:0}
+.item{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px}
+.item .t{display:flex;gap:8px;align-items:baseline}
+.item .t b{flex:1}
+.item time{font-variant-numeric:tabular-nums;font-weight:700;color:var(--blue);white-space:nowrap}
+.item .d{color:var(--mut);font-size:13px;margin-top:2px;overflow-wrap:anywhere}
+.x{border:0;background:none;color:var(--mut);min-width:32px;min-height:32px;border-radius:8px}
+.x:hover{background:var(--soft);color:var(--red)}
+.add{display:grid;grid-template-columns:96px minmax(0,1fr);gap:6px;margin-top:10px}
+.add input{border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--bg);font-size:16px}
+.add .full{grid-column:1/-1}
+.banner{background:var(--blue);color:#fff;border-radius:12px;padding:12px;font-size:14px;display:none;gap:8px;align-items:center;flex-wrap:wrap}
+.banner.show{display:flex}.banner button{background:#fff;color:#101418;border:0;border-radius:8px;min-height:36px;padding:0 12px;font-weight:600}
+.log li{font-size:13px;display:grid;grid-template-columns:44px minmax(0,1fr);gap:6px;padding:4px 0;border-bottom:1px dashed var(--line)}
+.log time{color:var(--mut);font-variant-numeric:tabular-nums}
+.md strong{font-weight:700}.md a{color:var(--blue)}
+@media(max-width:900px){main{grid-template-columns:1fr;height:auto}#chat{height:calc(100dvh - 120px);border-right:0;border-bottom:1px solid var(--line)}aside{overflow:visible}}
+@media(max-width:600px){.conn{display:none}.sense b{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="none" stroke="currentColor" stroke-width="3"/><path d="M11 17h12M18 11l6 6-6 6" fill="none" stroke="#2448ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <h1>바로<small>답만 하지 않고 직접 실행하는 AI 비서</small></h1>
+  </div>
+  <div class="conn"><i id="cAI">AI</i><i id="cMail">Gmail</i><i id="cDB">저장소</i></div>
+  <div class="sense" title="켜면 되돌릴 수 있는 일(초안 작성, 메모, 고정 업무 등록)은 묻지 않고 처리합니다. 메일 발송처럼 되돌릴 수 없는 일은 항상 확인을 받습니다.">
+    <b>알아서 센스 있게</b>
+    <button class="sw" id="sense" role="switch" aria-checked="true" aria-label="알아서 센스 있게"></button>
+  </div>
+</header>
+<main>
+  <section id="chat">
+    <div id="log" aria-live="polite">
+      <div class="empty" id="empty">
+        <h2>무엇을 대신 해 드릴까요?</h2>
+        <p>메일 확인·초안·발송, 메모 정리, 매일 반복할 고정 업무까지 바로가 직접 처리해요.<br>손님에게 나가는 메일처럼 되돌릴 수 없는 일은 꼭 먼저 물어봐요.</p>
+        <div class="chips" id="chips"></div>
+      </div>
+    </div>
+    <form id="f">
+      <textarea id="q" rows="1" placeholder="바로에게 시킬 일을 적어 주세요" aria-label="요청"></textarea>
+      <button class="btn pri" id="send">보내기</button>
+    </form>
+  </section>
+  <aside>
+    <div class="banner" id="due"><span id="dueT"></span><button id="dueB">지금 실행</button></div>
+    <section>
+      <h2>고정 업무</h2>
+      <p class="note">정한 시각에 바로가 알아서 실행해요. 이 페이지가 열려 있을 때 돌아가고, 놓친 업무는 다음에 열 때 알려 드려요.</p>
+      <ul class="list" id="routines"></ul>
+      <form class="add" id="rf">
+        <input type="time" id="rTime" value="09:00" aria-label="시각" required>
+        <input id="rTitle" placeholder="업무 이름" aria-label="업무 이름" required>
+        <input class="full" id="rIns" placeholder="할 일 (예: 새 메일 중 답장 필요한 것 정리)" aria-label="할 일" required>
+        <button class="btn full">고정 업무 추가</button>
+      </form>
+    </section>
+    <section>
+      <h2>메모</h2>
+      <p class="note">바로가 정리해 둔 문서와 계획이에요.</p>
+      <ul class="list" id="notes"></ul>
+    </section>
+    <section>
+      <h2>작업 기록</h2>
+      <ul class="list log" id="acts"></ul>
+    </section>
+  </aside>
+</main>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const hhmm=(d=new Date())=>pad(d.getHours())+':'+pad(d.getMinutes());
+const uid=()=>Math.random().toString(36).slice(2,9);
+
+let S={sense:true,routines:[],notes:[],acts:[]};
+let sample=null,mcp=null,docRef=null,busy=false,consented=false,hist=[];
+
+const CHIPS=['받은편지함에서 답장이 필요한 메일만 골라서 정리해 줘','7일 안에 부업으로 100만 원 버는 현실적인 계획 세워서 메모로 저장해 줘','매일 아침 9시에 새 메일 요약하는 고정 업무 만들어 줘','거래처에 보낼 견적 안내 메일 초안 써 줘'];
+$('#chips').innerHTML=CHIPS.map(c=>`<button class="chip" type="button">${esc(c)}</button>`).join('');
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)ask(b.textContent)});
+
+/* ---------- storage ---------- */
+function loadLocal(){try{const v=JSON.parse(localStorage.getItem('baro')||'null');if(v)S={...S,...v}}catch(e){}}
+let saveT=null,saving=false,again=false;
+function save(){clearTimeout(saveT);saveT=setTimeout(flush,600)}
+async function flush(){
+  S.acts=S.acts.slice(-80);S.notes=S.notes.slice(-40);
+  try{localStorage.setItem('baro',JSON.stringify(S))}catch(e){}
+  if(!docRef)return;
+  if(saving){again=true;return}
+  saving=true;
+  try{await docRef.set(JSON.parse(JSON.stringify(S)))}catch(e){act('저장 실패: '+(e.message||e.code))}
+  saving=false;if(again){again=false;flush()}
+}
+function act(t){S.acts.push({ts:Date.now(),t});renderActs();save()}
+
+/* ---------- render side ---------- */
+function renderSense(){$('#sense').setAttribute('aria-checked',String(S.sense))}
+function renderRoutines(){
+  const r=[...S.routines].sort((a,b)=>a.time.localeCompare(b.time));
+  $('#routines').innerHTML=r.length?r.map(x=>`<li class="item"><div class="t"><time>${esc(x.time)}</time><b>${esc(x.title)}</b><button class="x" data-del="${esc(x.id)}" aria-label="삭제">✕</button></div><div class="d">${esc(x.instruction)}${x.lastRun===today()?' · 오늘 실행함':''}</div></li>`).join(''):'<li class="note">아직 없어요. 채팅으로 "매일 ○시에 ~해 줘"라고 해도 돼요.</li>';
+  checkDue();
+}
+function renderNotes(){
+  $('#notes').innerHTML=S.notes.length?[...S.notes].reverse().map(n=>`<li class="item"><details><summary class="t"><b>${esc(n.title)}</b></summary><div class="d" style="white-space:pre-wrap">${esc(n.body)}</div></details></li>`).join(''):'<li class="note">아직 없어요.</li>';
+}
+function renderActs(){
+  const a=S.acts.slice(-30).reverse();
+  $('#acts').innerHTML=a.length?a.map(x=>{const d=new Date(x.ts);return `<li><time>${hhmm(d)}</time><span>${esc(x.t)}</span></li>`}).join(''):'<li class="note" style="display:block">아직 기록이 없어요.</li>';
+}
+function renderAll(){renderSense();renderRoutines();renderNotes();renderActs()}
+$('#routines').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;const r=S.routines.find(x=>x.id===b.dataset.del);S.routines=S.routines.filter(x=>x.id!==b.dataset.del);if(r)act('고정 업무 삭제: '+r.title);renderRoutines();save()});
+$('#rf').addEventListener('submit',e=>{e.preventDefault();addRoutine({time:$('#rTime').value,title:$('#rTitle').value.trim(),instruction:$('#rIns').value.trim()});$('#rTitle').value='';$('#rIns').value=''});
+$('#sense').addEventListener('click',()=>{S.sense=!S.sense;renderSense();act('알아서 센스 있게: '+(S.sense?'켬':'끔'));save()});
+function addRoutine({time,title,instruction}){
+  if(!/^\d{2}:\d{2}$/.test(time||'')||!title||!instruction)throw new Error('시각(HH:MM), 이름, 할 일이 모두 필요해요');
+  const r={id:uid(),time,title,instruction,lastRun:time<=hhmm()?today():''};
+  S.routines.push(r);act('고정 업무 등록: '+time+' '+title);renderRoutines();save();return r;
+}
+
+/* ---------- chat render ---------- */
+function bubble(cls,html){if(cls!=='sys')$('#empty')?.remove();const d=document.createElement('div');d.className='msg '+cls;d.innerHTML=html;$('#log').appendChild(d);d.scrollIntoView({block:'end'});return d}
+function md(t){
+  let h=esc(t);
+  h=h.replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>');
+  h=h.replace(/(https:\/\/[^\s<)]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>');
+  return h;
+}
+function step(box,t,cls=''){const s=document.createElement('div');s.className='step '+cls;s.textContent=t;box.querySelector('.steps').appendChild(s);s.scrollIntoView({block:'end'});return s}
+
+/* approval ticket: resolves true/false with possibly edited fields */
+function ticket(box,title,desc,fields){
+  return new Promise(res=>{
+    const t=document.createElement('div');t.className='ticket';
+    t.innerHTML=`<h3>${esc(title)}</h3><p>${esc(desc)}</p>`+fields.map(f=>`<label>${esc(f.label)}${f.multi?`<textarea data-k="${f.key}">${esc(f.value)}</textarea>`:`<input data-k="${f.key}" value="${esc(f.value)}">`}</label>`).join('')+`<div class="row"><button class="btn pri" data-a="y">승인하고 실행</button><button class="btn" data-a="n">거절</button></div>`;
+    box.querySelector('.steps').appendChild(t);t.scrollIntoView({block:'end'});
+    t.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;
+      const vals={};t.querySelectorAll('[data-k]').forEach(i=>vals[i.dataset.k]=i.value);
+      t.querySelectorAll('button,input,textarea').forEach(i=>i.disabled=true);t.classList.add('done');
+      b.textContent=b.dataset.a==='y'?'승인됨':'거절됨';res(b.dataset.a==='y'?vals:null)});
+  });
+}
+
+/* ---------- tools ---------- */
+const splitAddr=s=>String(s).split(/[,;\s]+/).filter(Boolean);
+async function gmail(tool,input){const r=await mcp.callTool('Gmail',tool,input);return r&&r.payload!==undefined?r.payload:r}
+const clip=(o,n=6000)=>{const s=JSON.stringify(o);return s.length>n?s.slice(0,n)+'…(생략)':s};
+
+function makeTools(box){
+  const T=[];
+  const wrap=(name,description,inputSchema,fn)=>T.push({name,description,inputSchema,async execute(input){
+    const s=step(box,description.split('.')[0]+'…');
+    try{const r=await fn(input||{},s);s.classList.add(r&&r.rejected?'no':'ok');return r}catch(e){s.classList.add('no');s.textContent+=' 실패: '+(e.message||e.code||e);throw e}
+  }});
+  const gate=async(title,desc,fields,reversible)=>{
+    if(reversible&&S.sense)return Object.fromEntries(fields.map(f=>[f.key,f.value]));
+    return ticket(box,title,desc,fields);
+  };
+  if(mcp){
+    wrap('gmail_search','Gmail 검색. Gmail 검색 문법 query를 받아 스레드 목록(id, 제목, 보낸 사람, 요약)을 돌려줌.',
+      {type:'object',properties:{query:{type:'string'},pageSize:{type:'integer'}},required:['query']},
+      async i=>clip(await gmail('search_threads',{query:i.query,pageSize:Math.min(i.pageSize||10,20)})));
+    wrap('gmail_read','메일 스레드 읽기. threadId의 전체 내용과 정확한 주소를 돌려줌.',
+      {type:'object',properties:{threadId:{type:'string'}},required:['threadId']},
+      async i=>clip(await gmail('get_thread',{threadId:i.threadId,messageFormat:'PLAIN_TEXT'}),8000));
+    wrap('gmail_draft','메일 초안 저장. 보내지 않고 Gmail 임시보관함에 저장(되돌릴 수 있음).',
+      {type:'object',properties:{to:{type:'string',description:'쉼표로 구분한 주소'},subject:{type:'string'},body:{type:'string'}},required:['subject','body']},
+      async i=>{const v=await gate('메일 초안 저장','임시보관함에 저장만 해요. 보내지 않아요.',[{key:'to',label:'받는 사람',value:i.to||''},{key:'subject',label:'제목',value:i.subject},{key:'body',label:'본문',value:i.body,multi:true}],true);
+        if(!v){act('초안 저장 거절됨');return {rejected:true,message:'사용자가 거절함'}}
+        const r=await gmail('create_draft',{to:splitAddr(v.to),subject:v.subject,body:v.body});act('메일 초안 저장: '+v.subject);return {ok:true,draftId:r?.id,viewUrl:r?.viewUrl}});
+    wrap('gmail_send','메일 발송. 되돌릴 수 없으므로 항상 사용자 승인 후 발송됨.',
+      {type:'object',properties:{to:{type:'string',description:'쉼표로 구분한 주소'},subject:{type:'string'},body:{type:'string'},replyThreadId:{type:'string'}},required:['to','subject','body']},
+      async i=>{const v=await ticket(box,'메일을 보낼까요?','되돌릴 수 없는 일이라 확인을 받아요. 내용을 고쳐서 보낼 수도 있어요.',[{key:'to',label:'받는 사람',value:i.to},{key:'subject',label:'제목',value:i.subject},{key:'body',label:'본문',value:i.body,multi:true}]);
+        if(!v){act('메일 발송 거절됨: '+i.subject);return {rejected:true,message:'사용자가 발송을 거절함. 다시 보내려 하지 말 것'}}
+        const p={to:splitAddr(v.to),subject:v.subject,body:v.body};if(i.replyThreadId)p.replyThreadId=i.replyThreadId;
+        const r=await gmail('send_message',p);act('메일 발송: '+v.subject+' → '+v.to);return {ok:true,id:r?.id}});
+  }
+  wrap('note_save','메모 저장. 계획, 조사 결과, 문서를 메모로 남김(되돌릴 수 있음).',
+    {type:'object',properties:{title:{type:'string'},body:{type:'string'}},required:['title','body']},
+    async i=>{const v=await gate('메모 저장','메모 칸에 저장해요.',[{key:'title',label:'제목',value:i.title},{key:'body',label:'내용',value:i.body,multi:true}],true);
+      if(!v)return {rejected:true};S.notes.push({id:uid(),title:v.title,body:String(v.body).slice(0,6000),ts:Date.now()});renderNotes();act('메모 저장: '+v.title);save();return {ok:true}});
+  wrap('note_list','메모 목록 보기. 저장된 메모 제목과 내용을 돌려줌.',{type:'object',properties:{}},
+    async()=>S.notes.map(n=>({title:n.title,body:n.body.slice(0,1500)})));
+  wrap('routine_add','고정 업무 등록. 매일 time(HH:MM)에 instruction을 실행하도록 등록(되돌릴 수 있음).',
+    {type:'object',properties:{time:{type:'string'},title:{type:'string'},instruction:{type:'string'}},required:['time','title','instruction']},
+    async i=>{const v=await gate('고정 업무 등록','매일 정한 시각에 실행돼요.',[{key:'time',label:'시각 (HH:MM)',value:i.time},{key:'title',label:'이름',value:i.title},{key:'instruction',label:'할 일',value:i.instruction,multi:true}],true);
+      if(!v)return {rejected:true};const r=addRoutine(v);return {ok:true,id:r.id}});
+  wrap('routine_list','고정 업무 목록 보기.',{type:'object',properties:{}},async()=>S.routines.map(({id,time,title,instruction})=>({id,time,title,instruction})));
+  wrap('routine_remove','고정 업무 삭제. id로 삭제.',{type:'object',properties:{id:{type:'string'}},required:['id']},
+    async i=>{const r=S.routines.find(x=>x.id===i.id);if(!r)throw new Error('없는 업무');
+      const v=await gate('고정 업무 삭제',r.time+' '+r.title+' 업무를 지워요.',[],true);if(!v)return {rejected:true};
+      S.routines=S.routines.filter(x=>x.id!==i.id);act('고정 업무 삭제: '+r.title);renderRoutines();save();return {ok:true}});
+  return T;
+}
+
+function system(){
+  const d=new Date();
+  return `너는 "바로"라는 한국어 AI 비서다. 답만 하지 않고 도구로 직접 실행한다.
+지금: ${today()} ${hhmm(d)} (${'일월화수목금토'[d.getDay()]}요일)
+원칙:
+- 사용자가 시킨 일은 가능한 한 도구로 끝까지 처리하고, 마지막에 한 일과 결과를 짧게 보고한다.
+- "알아서 센스 있게"가 ${S.sense?'켜져 있다. 되돌릴 수 있는 일(메일 검색·읽기, 초안 저장, 메모, 고정 업무 등록)은 시키지 않았어도 도움이 되면 먼저 해 둔다.':'꺼져 있다. 시킨 일만 하고, 추가로 하면 좋을 일은 제안만 한다.'}
+- 메일 발송처럼 되돌릴 수 없는 일은 gmail_send로만 하고, 이 도구는 사용자 승인 카드를 띄운다. 거절되면 다시 시도하지 않는다.
+- 결제, 가입, 외부 사이트 조작은 할 수 없다. 웹 검색 도구가 없으니 최신 정보나 시장 수치는 지어내지 말고 "확인 필요"라고 밝힌다.
+- 메일 주소는 gmail_read로 확인한 것만 쓴다. 검색 미리보기의 주소를 그대로 쓰지 않는다.
+- Gmail 도구가 ${mcp?'연결되어 있다.':'연결되어 있지 않다. 메일 관련 요청은 초안 텍스트를 써 주고 연결 방법을 안내한다.'}
+- 답변은 짧은 문단과 목록. 마크다운 제목(#)과 표는 쓰지 않는다.`;
+}
+
+/* ---------- agent ---------- */
+async function ask(text,label){
+  text=String(text||'').trim();if(!text||busy)return;
+  if(!sample){bubble('sys','AI 연결을 기다리는 중이에요. 잠시 후 다시 시도해 주세요.');return}
+  busy=true;$('#send').disabled=true;
+  bubble('me',esc(label?'['+label+'] '+text:text));
+  hist.push({role:'user',content:text});
+  const box=bubble('ai','<div class="who">바로</div><div class="steps"></div><div class="md">생각하는 중…</div>');
+  const out=box.querySelector('.md');
+  const msgs=hist.slice(-16);while(msgs[0].role!=='user')msgs.shift();
+  msgs[0]={...msgs[0],content:system()+'\n\n---\n사용자 요청:\n'+msgs[0].content};
+  try{
+    const r=await sample(msgs,{tools:makeTools(box),cache:false,onText:({text})=>{out.innerHTML=md(text)}});
+    consented=true;
+    out.innerHTML=md(r.text||'(완료)');
+    hist.push({role:'assistant',content:r.text||'(완료)'});
+  }catch(e){
+    const m=e&&e.code==='rate_limited'?'요청이 많아요. 잠시 후 다시 시도해 주세요.':e&&e.code==='not_granted'?'AI 사용이 허용되지 않았어요.':'문제가 생겼어요: '+(e.message||e.code||e);
+    out.textContent=m;hist.pop();
+  }
+  busy=false;$('#send').disabled=false;box.scrollIntoView({block:'end'});
+  runDue();
+}
+$('#f').addEventListener('submit',e=>{e.preventDefault();const v=$('#q').value;$('#q').value='';$('#q').style.height='';ask(v)});
+$('#q').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$('#f').requestSubmit()}});
+$('#q').addEventListener('input',e=>{e.target.style.height='auto';e.target.style.height=e.target.scrollHeight+'px'});
+
+/* ---------- routines runner ---------- */
+const dueList=()=>S.routines.filter(r=>r.lastRun!==today()&&r.time<=hhmm()).sort((a,b)=>a.time.localeCompare(b.time));
+function checkDue(){const d=dueList();$('#due').classList.toggle('show',d.length>0&&!consented);$('#dueT').textContent=`실행할 고정 업무 ${d.length}개: ${d.map(x=>x.title).join(', ')}`}
+function runDue(){
+  checkDue();if(busy||!consented||!sample)return;
+  const r=dueList()[0];if(!r)return;
+  r.lastRun=today();save();renderRoutines();act('고정 업무 실행: '+r.title);
+  ask(r.instruction,'고정 업무 · '+r.title);
+}
+$('#dueB').addEventListener('click',()=>{consented=true;runDue()});
+setInterval(runDue,30000);
+
+/* ---------- boot ---------- */
+loadLocal();renderAll();
+(async()=>{
+  const C=window.claude;if(!C||!C.use){bubble('sys','Claude 안에서 열면 AI와 연결돼요.');return}
+  const [s,m,db,user]=await Promise.all([C.use('sample'),C.use('mcp'),C.use('db'),C.use('user')]);
+  sample=s;mcp=m;
+  $('#cAI').classList.toggle('on',!!s);$('#cMail').classList.toggle('on',!!m);
+  if(!s)bubble('sys','AI 기능을 쓸 수 없는 화면이에요.');
+  try{
+    const id=user&&await user.id();
+    if(db&&id){
+      docRef=db.doc('data/users/'+id+'/baro');
+      const snap=await docRef.get();
+      if(snap.exists){S={...S,...snap.data()};S.routines=[...(S.routines||[])].map(x=>({...x}));S.notes=[...(S.notes||[])];S.acts=[...(S.acts||[])];renderAll()}
+      $('#cDB').classList.add('on');
+    }
+  }catch(e){docRef=null}
+})();
+}
+</script>
+</body>
+</html>
