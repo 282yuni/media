@@ -1,0 +1,290 @@
+<title>퓨어버블 상세페이지 시안</title>
+<meta name="claude:search" content="가상의 초음파 미니 식기·과일 세척기 '퓨어버블'의 모바일 상세페이지 시안. 크몽 포트폴리오용으로 상세페이지 기획과 카피라이팅을 보여 주는 8개 섹션(후킹, 공감, 원리, 특장점, 비교표, 활용, FAQ, 구매 CTA)으로 구성됨. 크림·화이트·딥차콜 톤에 카드, 표, 배지 UI와 SVG 도식을 사용한 쇼핑몰 상세페이지 디자인.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday commerce, calm and tidy: a shop detail page a real brand would ship
+   IDEA a kitchen spec card: cream paper, charcoal ink, water drawn as fine lines and bubbles
+   PICTURE the hero: a glass bowl of water with the puck-shaped device, fruit and rising micro bubbles
+   COLOUR cream #f4efe6 and white sections, deep charcoal #262422 ink and blocks, one quiet water blue #8fb3c4 only for water and bubbles
+   TYPE IBM Plex Sans KR 700 display + Noto Sans KR text
+   LAYOUT one 860px column centered on a darker cream surround; on phone the column is the screen */
+:root{color-scheme:light;--sur:#e9e2d5;--cream:#f4efe6;--white:#fffdf9;--ink:#262422;--ink2:#5b5650;--line:#ddd5c7;--water:#8fb3c4;--waterlt:#dce9ee;--chip:#ebe4d7}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--sur);color:var(--ink);font:16px/1.65 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word}
+.page{max-width:860px;margin:0 auto;background:var(--white)}
+.note{background:var(--ink);color:#e9e2d5;font-size:13px;padding:10px max(5vw,16px,env(safe-area-inset-left,0px));display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.sec{padding:clamp(56px,9vw,96px) max(6vw,16px,env(safe-area-inset-right,0px)) clamp(56px,9vw,96px) max(6vw,16px,env(safe-area-inset-left,0px));position:relative}
+.cream{background:var(--cream)}
+.dark{background:var(--ink);color:#f4efe6}
+.tag{display:inline-block;font-size:13px;font-weight:500;color:var(--ink2);background:var(--chip);border-radius:6px;padding:3px 9px;margin-bottom:18px}
+.dark .tag{background:#3a3734;color:#d8d0c2}
+h1,h2,h3{font-family:"IBM Plex Sans KR",sans-serif;letter-spacing:-.03em;margin:0}
+h1{font-size:clamp(34px,6.4vw,52px);line-height:1.12;font-weight:700}
+h2{font-size:clamp(28px,5vw,40px);line-height:1.18;font-weight:700}
+h3{font-size:20px;line-height:1.35;font-weight:600}
+.sub{color:var(--ink2);font-size:17px;margin:14px 0 0}
+.dark .sub{color:#cfc7b9}
+.center{text-align:center}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.center .badges{justify-content:center}
+.badge{border:1px solid var(--ink);border-radius:999px;padding:5px 13px;font-size:14px;font-weight:500;white-space:nowrap}
+.dark .badge{border-color:#8a847b;color:#f4efe6}
+.price{font-family:"IBM Plex Sans KR",sans-serif;font-weight:700;font-size:28px;letter-spacing:-.02em;white-space:nowrap}
+.price small{font-size:15px;color:var(--ink2);font-weight:500;margin-left:6px}
+.hero{display:grid;gap:8px}
+.hero .art{margin:28px -2% 0}
+.hero svg{width:100%;height:auto;display:block}
+.grid3{display:grid;gap:14px;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:40px}
+@media(max-width:640px){.grid3{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:24px 20px}
+.cream .card{background:var(--white)}
+.card svg{width:56px;height:56px;display:block;margin-bottom:16px}
+.card p{margin:8px 0 0;color:var(--ink2);font-size:15px}
+.diagram{margin-top:40px;background:var(--white);border:1px solid var(--line);border-radius:22px;padding:22px 14px 8px}
+.diagram svg{width:100%;height:auto;display:block}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:4px}
+.steps div{padding:10px 8px 14px;text-align:center}
+.steps b{display:block;font-family:"IBM Plex Sans KR",sans-serif;font-size:16px}
+.steps span{font-size:14px;color:var(--ink2)}
+@media(max-width:520px){.steps span{font-size:13px}}
+.feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center;padding:36px 0;border-top:1px solid var(--line)}
+.feat:first-of-type{border-top:0}
+.feat .num{font-family:"IBM Plex Sans KR",sans-serif;font-size:15px;font-weight:600;color:var(--ink2);margin-bottom:8px}
+.feat .ill{background:var(--cream);border-radius:22px;aspect-ratio:4/3;display:grid;place-items:center}
+.feat .ill svg{width:72%;height:auto}
+.feat.rev .ill{order:-1}
+@media(max-width:640px){.feat{grid-template-columns:minmax(0,1fr);gap:20px}.feat.rev .ill{order:0}}
+.tbl{margin-top:40px;overflow-x:auto;border-radius:18px;border:1px solid var(--line);background:var(--white)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:16px 14px;text-align:left;vertical-align:top;border-top:1px solid var(--line)}
+thead th{border-top:0;font-family:"IBM Plex Sans KR",sans-serif;font-size:15px;font-weight:600;background:var(--chip)}
+thead th.us{background:var(--ink);color:#f4efe6}
+td.us{background:#f7f3ec;font-weight:500}
+td.k{font-weight:600;white-space:nowrap;width:22%}
+.mark{display:inline-block;width:18px;height:18px;border-radius:50%;margin-right:6px;vertical-align:-3px}
+.m-o{border:2px solid var(--ink)}.m-t{border:2px solid #b0a899;border-radius:3px}
+@media(max-width:520px){th,td{padding:12px 8px;font-size:13px}td.k{white-space:normal}}
+.uses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:40px}
+.use{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:22px 18px;display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:center}
+.use svg{width:64px;height:64px}
+.use p{margin:4px 0 0;font-size:14px;color:var(--ink2)}
+@media(max-width:560px){.uses{grid-template-columns:minmax(0,1fr)}}
+.faq{margin-top:36px;border-top:1px solid var(--ink)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;padding:20px 40px 20px 0;font-weight:700;font-size:17px;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:"Q";font-family:"IBM Plex Sans KR",sans-serif;color:var(--water);margin-right:12px;font-weight:700}
+.faq summary::after{content:"";position:absolute;right:6px;top:28px;width:10px;height:10px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(45deg);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(-135deg);top:32px}
+.faq p{margin:0;padding:0 0 22px 28px;color:var(--ink2);font-size:15px}
+.buy{margin-top:40px;background:#33302d;border-radius:22px;padding:26px 22px;display:grid;gap:18px}
+.buyrow{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.buy .price{color:#fffdf9}.buy .price small{color:#bdb5a7}
+.box{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;font-size:13px;color:#d8d0c2;text-align:center}
+.box div{border:1px solid #57524c;border-radius:12px;padding:10px 4px}
+@media(max-width:480px){.box{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cta{display:block;width:100%;border:0;border-radius:14px;background:#f4efe6;color:var(--ink);font:700 18px "IBM Plex Sans KR",sans-serif;padding:18px;cursor:pointer}
+.cta:hover{background:#fffdf9}
+.cta:focus-visible{outline:3px solid var(--water);outline-offset:3px}
+.foot{font-size:13px;color:var(--ink2);padding:22px max(6vw,16px);background:var(--cream);border-top:1px solid var(--line)}
+@media(prefers-reduced-motion:no-preference){.rise{animation:rise 4s ease-in infinite}.rise:nth-child(2n){animation-duration:5s;animation-delay:-2s}.rise:nth-child(3n){animation-duration:6s;animation-delay:-3.5s}@keyframes rise{from{transform:translateY(0);opacity:.9}to{transform:translateY(-90px);opacity:0}}}
+</style>
+
+<div class="page">
+  <div class="note"><span>크몽 포트폴리오 샘플 · 상세페이지 기획 + 카피라이팅</span><span>가상 제품</span></div>
+
+  <!-- ① 후킹 -->
+  <section class="sec cream hero center">
+    <div><span class="tag">① 3초 후킹</span></div>
+    <h1>물에 담그고,<br>버튼 한 번</h1>
+    <p class="sub">과일 꼭지 틈, 컵 바닥 모서리까지<br>미세 기포가 손 대신 닿아요.</p>
+    <div class="badges"><span class="badge">무선 충전</span><span class="badge">IPX7 방수</span><span class="badge">미세 기포 세척</span></div>
+    <div class="art" aria-label="물을 담은 유리 볼 안에 원형 세척기와 딸기, 포도가 있고 작은 기포가 올라오는 그림">
+      <svg viewBox="0 0 720 470" role="img">
+        <defs>
+          <linearGradient id="wat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e4eff3"/><stop offset="1" stop-color="#bcd5df"/></linearGradient>
+          <linearGradient id="dev" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b3835"/><stop offset="1" stop-color="#1f1d1b"/></linearGradient>
+          <clipPath id="bowlc"><path d="M120 150 H600 C600 330 500 420 360 420 C220 420 120 330 120 150Z"/></clipPath>
+        </defs>
+        <ellipse cx="360" cy="440" rx="230" ry="18" fill="#e2d9ca"/>
+        <path d="M120 150 H600 C600 330 500 420 360 420 C220 420 120 330 120 150Z" fill="#fffdf9" opacity=".55"/>
+        <g clip-path="url(#bowlc)">
+          <rect x="100" y="190" width="520" height="260" fill="url(#wat)"/>
+          <path d="M100 190 Q180 180 260 190 T420 190 T620 188 V200 H100Z" fill="#f1f7f9"/>
+          <!-- strawberries -->
+          <g transform="translate(205 258) rotate(-18)"><path d="M0 0 C26 -6 46 8 40 34 C34 58 14 74 0 76 C-14 74 -34 58 -40 34 C-46 8 -26 -6 0 0Z" fill="#d9614f"/><path d="M-22 2 L-8 -14 L0 -2 L8 -14 L22 2 Z" fill="#6f8f57"/><g fill="#f3d9a6"><circle cx="-14" cy="22" r="2"/><circle cx="8" cy="18" r="2"/><circle cx="-4" cy="40" r="2"/><circle cx="18" cy="38" r="2"/><circle cx="-20" cy="46" r="2"/><circle cx="4" cy="58" r="2"/></g></g>
+          <g transform="translate(470 250) rotate(22)"><path d="M0 0 C22 -5 40 7 35 30 C30 50 12 64 0 66 C-12 64 -30 50 -35 30 C-40 7 -22 -5 0 0Z" fill="#cf5646"/><path d="M-18 2 L-6 -12 L0 -2 L6 -12 L18 2 Z" fill="#6f8f57"/><g fill="#f3d9a6"><circle cx="-10" cy="20" r="2"/><circle cx="10" cy="22" r="2"/><circle cx="0" cy="40" r="2"/><circle cx="-16" cy="38" r="2"/></g></g>
+          <!-- grapes -->
+          <g fill="#7d6b8f"><circle cx="535" cy="320" r="17"/><circle cx="560" cy="300" r="17"/><circle cx="552" cy="335" r="17"/><circle cx="575" cy="325" r="15"/></g>
+          <g fill="#fff" opacity=".35"><circle cx="530" cy="314" r="5"/><circle cx="555" cy="294" r="5"/></g>
+          <!-- device -->
+          <ellipse cx="360" cy="384" rx="92" ry="18" fill="#9fbccb" opacity=".6"/>
+          <rect x="268" y="330" width="184" height="56" rx="28" fill="url(#dev)"/>
+          <ellipse cx="360" cy="334" rx="86" ry="14" fill="#47433f"/>
+          <ellipse cx="360" cy="334" rx="62" ry="9" fill="none" stroke="#8fb3c4" stroke-width="2.5"/>
+          <circle cx="360" cy="360" r="5" fill="#8fb3c4"/>
+          <!-- waves -->
+          <g fill="none" stroke="#fffdf9" stroke-width="2" opacity=".8"><path d="M300 316 Q360 296 420 316"/><path d="M280 300 Q360 272 440 300"/><path d="M262 284 Q360 248 458 284"/></g>
+          <!-- bubbles -->
+          <g fill="none" stroke="#fffdf9" stroke-width="2">
+            <circle class="rise" cx="250" cy="330" r="5"/><circle class="rise" cx="300" cy="300" r="3.5"/><circle class="rise" cx="330" cy="290" r="6"/><circle class="rise" cx="392" cy="296" r="4"/><circle class="rise" cx="420" cy="310" r="6.5"/><circle class="rise" cx="455" cy="330" r="3.5"/><circle class="rise" cx="480" cy="300" r="5"/><circle class="rise" cx="215" cy="300" r="3"/><circle class="rise" cx="365" cy="270" r="3"/><circle class="rise" cx="505" cy="350" r="4"/>
+          </g>
+        </g>
+        <path d="M120 150 H600 C600 330 500 420 360 420 C220 420 120 330 120 150Z" fill="none" stroke="#262422" stroke-width="3"/>
+        <path d="M112 150 H608" stroke="#262422" stroke-width="3" stroke-linecap="round"/>
+        <path d="M150 175 C155 260 190 330 250 375" fill="none" stroke="#fffdf9" stroke-width="6" stroke-linecap="round" opacity=".7"/>
+      </svg>
+    </div>
+    <div class="price">69,000원<small>무선 충전 패드 포함</small></div>
+  </section>
+
+  <!-- ② 공감 -->
+  <section class="sec">
+    <span class="tag">② 고객 걱정 공감</span>
+    <h2>이런 순간,<br>있으셨죠</h2>
+    <p class="sub">손으로 씻어도 왠지 개운하지 않은 곳.<br>퓨어버블은 거기서 시작했어요.</p>
+    <div class="grid3">
+      <div class="card">
+        <svg viewBox="0 0 56 56" fill="none" stroke="#262422" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M28 18c10-3 17 3 15 13-2 10-9 16-15 17-6-1-13-7-15-17-2-10 5-16 15-13z"/><path d="M19 17l5-7 4 5 4-5 5 7"/><circle cx="23" cy="28" r="1.4" fill="#262422"/><circle cx="32" cy="27" r="1.4" fill="#262422"/><circle cx="28" cy="36" r="1.4" fill="#262422"/><circle cx="41" cy="12" r="5" stroke="#8fb3c4"/></svg>
+        <h3>딸기 꼭지 사이가 찜찜할 때</h3>
+        <p>흐르는 물에 헹궈도<br>꼭지 틈은 그대로인 것 같아요.</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 56 56" fill="none" stroke="#262422" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M17 10h22l-3 38H20z"/><path d="M18 20h20"/><path d="M20 44h16" stroke="#8fb3c4" stroke-width="3"/><path d="M33 4l-4 16" /></svg>
+        <h3>닿지 않는 컵 바닥</h3>
+        <p>텀블러 바닥 모서리엔<br>솔이 잘 닿지 않아요.</p>
+      </div>
+      <div class="card">
+        <svg viewBox="0 0 56 56" fill="none" stroke="#262422" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 48V32c0-4 3-7 7-7h2V12a3 3 0 016 0v13"/><path d="M29 22a3 3 0 016 0v6M35 25a3 3 0 016 0v9c0 8-5 14-12 14H22"/><path d="M8 20c2-3 2-6 0-9M46 12c3 2 4 5 3 8" stroke="#8fb3c4"/></svg>
+        <h3>설거지 후 손목이 뻐근할 때</h3>
+        <p>작은 식기를 하나하나 문지르다 보면<br>생각보다 손목에 힘이 들어가요.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ③ 원리 -->
+  <section class="sec cream">
+    <span class="tag">③ 초음파 세척 원리</span>
+    <h2>기포가 터지며<br>닦아요</h2>
+    <p class="sub">초음파 진동이 물속에 아주 작은 기포를 만들고,<br>기포가 터지는 순간의 힘이 표면의 이물질을 떼어내요.</p>
+    <div class="diagram">
+      <svg viewBox="0 0 780 240" role="img" aria-label="세 단계 도식: 진동판이 초음파를 내고, 물속에 미세 기포가 생기고, 기포가 표면에서 터지며 이물질이 떨어지는 과정">
+        <g font-family="IBM Plex Sans KR, sans-serif" font-size="15" fill="#5b5650">
+          <!-- panel 1 -->
+          <rect x="10" y="10" width="236" height="200" rx="16" fill="#eef5f7"/>
+          <rect x="58" y="162" width="140" height="26" rx="13" fill="#262422"/>
+          <g fill="none" stroke="#5f8ea3" stroke-width="2.5"><path d="M88 146 Q128 132 168 146"/><path d="M76 124 Q128 104 180 124"/><path d="M64 102 Q128 76 192 102"/></g>
+          <text x="128" y="50" text-anchor="middle" fill="#262422" font-weight="600" font-size="17">1  진동</text>
+          <!-- arrow -->
+          <path d="M254 110 h18 m-6 -6 l6 6 -6 6" fill="none" stroke="#262422" stroke-width="2"/>
+          <!-- panel 2 -->
+          <rect x="280" y="10" width="236" height="200" rx="16" fill="#eef5f7"/>
+          <g fill="#fffdf9" stroke="#5f8ea3" stroke-width="2"><circle cx="330" cy="150" r="6"/><circle cx="362" cy="120" r="9"/><circle cx="400" cy="160" r="5"/><circle cx="420" cy="105" r="11"/><circle cx="455" cy="140" r="7"/><circle cx="480" cy="95" r="4"/><circle cx="345" cy="85" r="4"/><circle cx="395" cy="75" r="6"/><circle cx="470" cy="172" r="5"/></g>
+          <text x="398" y="50" text-anchor="middle" fill="#262422" font-weight="600" font-size="17">2  기포 생성</text>
+          <path d="M524 110 h18 m-6 -6 l6 6 -6 6" fill="none" stroke="#262422" stroke-width="2"/>
+          <!-- panel 3 -->
+          <rect x="550" y="10" width="220" height="200" rx="16" fill="#eef5f7"/>
+          <path d="M570 178 C620 168 660 190 750 176 V196 H570Z" fill="#d9614f"/>
+          <g fill="none" stroke="#5f8ea3" stroke-width="2"><circle cx="630" cy="140" r="10" stroke-dasharray="4 4"/><path d="M630 124 v-10 M618 128 l-7 -7 M642 128 l7 -7 M614 140 h-10 M646 140 h10"/><circle cx="700" cy="150" r="6" stroke-dasharray="3 3"/></g>
+          <g fill="#b3a68f"><circle cx="612" cy="166" r="3"/><circle cx="650" cy="162" r="2.5"/><circle cx="690" cy="168" r="3"/></g>
+          <path d="M650 160 l10 -18 M690 165 l6 -14" stroke="#8a7f6c" stroke-width="1.5" stroke-dasharray="2 3"/>
+          <text x="660" y="50" text-anchor="middle" fill="#262422" font-weight="600" font-size="17">3  표면 세척</text>
+        </g>
+      </svg>
+      <div class="steps">
+        <div><b>초음파 진동</b><span>바닥 진동판이<br>물을 흔들어요</span></div>
+        <div><b>미세 기포</b><span>눈에 잘 안 보이는<br>기포가 생겨요</span></div>
+        <div><b>기포 붕괴</b><span>터지는 힘으로<br>이물질이 떨어져요</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ④ 특장점 -->
+  <section class="sec">
+    <span class="tag">④ 특장점</span>
+    <h2>작지만,<br>할 일은 다 해요</h2>
+    <div style="margin-top:28px">
+      <div class="feat">
+        <div><div class="num">특장점 01</div><h3 style="font-size:26px">선 없이, 어디서든</h3><p class="sub">무선 충전 방식이라 싱크대, 식탁, 캠핑장<br>어디든 들고 가서 써요.</p></div>
+        <div class="ill"><svg viewBox="0 0 240 180" aria-hidden="true"><ellipse cx="120" cy="140" rx="92" ry="16" fill="#e2d9ca"/><rect x="40" y="112" width="160" height="26" rx="13" fill="#d8cfbf"/><rect x="62" y="72" width="116" height="40" rx="20" fill="#262422"/><ellipse cx="120" cy="75" rx="54" ry="9" fill="#47433f"/><g fill="none" stroke="#8fb3c4" stroke-width="3" stroke-linecap="round"><path d="M104 44 a22 22 0 0 1 32 0"/><path d="M96 34 a34 34 0 0 1 48 0"/><path d="M88 24 a46 46 0 0 1 64 0"/></g><path d="M112 92 l10 -12 -2 10 8 0 -10 12 2 -10z" fill="#8fb3c4"/></svg></div>
+      </div>
+      <div class="feat rev">
+        <div><div class="num">특장점 02</div><h3 style="font-size:26px">통째로 물속에</h3><p class="sub">IPX7 방수 등급(수심 1m, 30분 기준)이라<br>본체째 담그고 헹궈도 괜찮아요.</p></div>
+        <div class="ill"><svg viewBox="0 0 240 180" aria-hidden="true"><rect x="30" y="56" width="180" height="104" rx="18" fill="#dce9ee"/><path d="M30 74 Q75 64 120 74 T210 72" fill="none" stroke="#fffdf9" stroke-width="4"/><rect x="72" y="104" width="96" height="34" rx="17" fill="#262422"/><ellipse cx="120" cy="106" rx="44" ry="7" fill="#47433f"/><path d="M120 18 c-12 16 -18 24 -18 32 a18 18 0 0 0 36 0 c0 -8 -6 -16 -18 -32z" fill="#8fb3c4"/><text x="120" y="56" text-anchor="middle" font-family="IBM Plex Sans KR, sans-serif" font-size="13" font-weight="700" fill="#fffdf9">IPX7</text><g fill="none" stroke="#fffdf9" stroke-width="2"><circle cx="60" cy="120" r="4"/><circle cx="185" cy="98" r="5"/><circle cx="190" cy="130" r="3"/></g></svg></div>
+      </div>
+      <div class="feat">
+        <div><div class="num">특장점 03</div><h3 style="font-size:26px">손 안 닿는 틈까지</h3><p class="sub">미세 기포가 홈, 꼭지, 실리콘 패킹 사이로 들어가<br>문지르기 어려운 곳을 씻어요.</p></div>
+        <div class="ill"><svg viewBox="0 0 240 180" aria-hidden="true"><path d="M40 60 h160 v70 a20 20 0 0 1 -20 20 h-120 a20 20 0 0 1 -20 -20z" fill="#fffdf9" stroke="#262422" stroke-width="2.5"/><path d="M40 60 h160" stroke="#262422" stroke-width="2.5"/><rect x="56" y="48" width="128" height="14" rx="4" fill="#bfb6a6"/><path d="M56 62 h128" stroke="#262422" stroke-width="1.5"/><g fill="#fffdf9" stroke="#5f8ea3" stroke-width="2"><circle cx="70" cy="70" r="4"/><circle cx="96" cy="72" r="3"/><circle cx="128" cy="69" r="4.5"/><circle cx="160" cy="72" r="3"/><circle cx="178" cy="70" r="3.5"/></g><path d="M120 92 v34" stroke="#8fb3c4" stroke-width="2" stroke-dasharray="3 4"/><text x="120" y="142" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="13" fill="#5b5650">뚜껑 패킹 틈</text></svg></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ⑤ 비교 -->
+  <section class="sec cream">
+    <span class="tag">⑤ 손세척과 비교</span>
+    <h2>손세척 vs 퓨어버블</h2>
+    <p class="sub">둘 중 하나만 고를 필요는 없어요.<br>각자 잘하는 일이 달라요.</p>
+    <div class="tbl">
+      <table>
+        <thead><tr><th scope="col">구분</th><th scope="col">손세척</th><th scope="col" class="us">퓨어버블</th></tr></thead>
+        <tbody>
+          <tr><td class="k">틈새</td><td><span class="mark m-t"></span>솔이 닿는 곳까지</td><td class="us"><span class="mark m-o"></span>물이 닿는 곳까지</td></tr>
+          <tr><td class="k">손의 일</td><td>계속 문지르기</td><td class="us">담그고 버튼 한 번</td></tr>
+          <tr><td class="k">기다리는 동안</td><td>손이 묶여 있어요</td><td class="us">다른 일을 할 수 있어요</td></tr>
+          <tr><td class="k">세제</td><td>풀고, 문지르고, 헹구기</td><td class="us">물만으로 쓰거나 필요할 때 조금</td></tr>
+          <tr><td class="k">묵은 기름때</td><td class="">세제와 솔이 더 잘 맞아요</td><td class="us">애벌 손세척 후 사용을 권해요</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ⑥ 활용 -->
+  <section class="sec">
+    <span class="tag">⑥ 활용 상황</span>
+    <h2>이럴 때<br>꺼내 쓰세요</h2>
+    <div class="uses">
+      <div class="use"><svg viewBox="0 0 64 64" fill="none" stroke="#262422" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M32 20c-8-6-22-2-20 14 2 14 12 22 20 18 8 4 18-4 20-18 2-16-12-20-20-14z" fill="#f0d9cf"/><path d="M32 20c0-6 2-10 6-12"/><path d="M34 14c6-4 12-2 14 2-6 2-10 2-14-2z" fill="#c7d3b5"/></svg><div><h3>과일·채소</h3><p>딸기, 포도, 방울토마토처럼<br>꼭지와 굴곡이 많은 것</p></div></div>
+      <div class="use"><svg viewBox="0 0 64 64" fill="none" stroke="#262422" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M26 8h12l2 8H24z" fill="#f0e6d6"/><rect x="20" y="16" width="24" height="8" rx="2"/><path d="M22 24h20v30a4 4 0 01-4 4H26a4 4 0 01-4-4z" fill="#dce9ee"/><path d="M28 34h8M28 42h8"/></svg><div><h3>아기 식기·젖병 부속</h3><p>젖꼭지, 링, 빨대컵 패킹처럼<br>작고 틈이 많은 부속</p></div></div>
+      <div class="use"><svg viewBox="0 0 64 64" fill="none" stroke="#262422" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14h24l-3 44H23z" fill="#e8e1d4"/><rect x="18" y="10" width="28" height="6" rx="2"/><path d="M38 4l-4 24" stroke="#5f8ea3" stroke-width="3" stroke-linecap="round"/></svg><div><h3>텀블러·빨대</h3><p>뚜껑 실리콘 패킹과<br>컵 바닥 모서리</p></div></div>
+      <div class="use"><svg viewBox="0 0 64 64" fill="none" stroke="#262422" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><circle cx="20" cy="36" r="10" fill="#dce9ee"/><circle cx="44" cy="36" r="10" fill="#dce9ee"/><path d="M30 34c1-2 3-3 2-3h0c1 0 3 1 2 3"/><path d="M10 34L6 24M54 34l4-10"/></svg><div><h3>안경·작은 소품</h3><p>코받침, 다리 접힘 부분처럼<br>먼지가 끼기 쉬운 곳</p></div></div>
+    </div>
+  </section>
+
+  <!-- ⑦ FAQ -->
+  <section class="sec cream">
+    <span class="tag">⑦ FAQ</span>
+    <h2>자주 묻는 질문</h2>
+    <div class="faq">
+      <details open><summary>한 번 충전하면 얼마나 써요?</summary><p>완충까지 약 2시간, 한 번 충전으로 3분 세척을 약 20회 할 수 있어요.</p></details>
+      <details><summary>어떤 그릇에 넣어 쓰나요?</summary><p>본체가 물에 완전히 잠길 만큼 물을 담은 볼, 대야, 싱크대 어디서든 쓸 수 있어요.</p></details>
+      <details><summary>세제를 넣어도 되나요?</summary><p>물만으로도 쓸 수 있고, 기름기가 있는 식기는 주방 세제를 조금 풀어 쓰면 좋아요.</p></details>
+      <details><summary>농약도 없어지나요?</summary><p>표면에 붙은 이물질 세척을 돕는 제품이에요. 잔류 농약 제거율은 따로 시험하지 않아 약속드리지 않아요.</p></details>
+      <details><summary>작동할 때 소리가 크나요?</summary><p>낮은 진동음이 나요. 물이 적거나 본체가 물 밖에 있으면 소리가 커질 수 있어요.</p></details>
+    </div>
+  </section>
+
+  <!-- ⑧ CTA -->
+  <section class="sec dark center">
+    <span class="tag">⑧ 구매 결단</span>
+    <h2>오늘 저녁부터<br>담가 보세요</h2>
+    <p class="sub">설거지통에 툭 넣고 버튼 한 번.<br>기다리는 3분은 다른 일에 쓰세요.</p>
+    <div class="badges"><span class="badge">무선 충전</span><span class="badge">IPX7 방수</span><span class="badge">미세 기포 세척</span></div>
+    <div class="buy" style="text-align:left">
+      <div class="buyrow"><span style="font-weight:700;color:#fffdf9">퓨어버블 초음파 미니 세척기</span><span class="price">69,000원</span></div>
+      <div class="box"><div>본체</div><div>무선 충전 패드</div><div>USB-C 케이블</div><div>사용 설명서</div></div>
+      <button class="cta" type="button" id="buy">구매하기</button>
+      <div id="buyMsg" class="sub" style="font-size:13px;margin:0;text-align:center" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <div class="foot">가상 제품으로 만든 포트폴리오 샘플이에요. 제품명, 가격, 충전 시간·사용 횟수 같은 사양은 예시이며 실제 판매 제품이 아니에요.</div>
+</div>
+
+<script>
+{
+  const b = document.getElementById('buy');
+  b.addEventListener('click', () => { document.getElementById('buyMsg').textContent = '샘플 페이지라 실제 결제로 이어지지 않아요.'; });
+}
+</script>
