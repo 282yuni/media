@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>한장공방 크몽 상세페이지</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+/* 860px wide detail page, one <section> = one uploaded image. Style follows the studio's card news: white, black 900, yellow highlighter. */
+*{box-sizing:border-box;margin:0}
+body{width:860px;background:#fff;color:#151515;font-family:"Noto Sans KR",sans-serif;word-break:keep-all}
+section{width:860px;padding:110px 70px;position:relative;overflow:hidden}
+section.soft{background:#f6f5f1}
+.tag{display:inline-block;font-size:24px;font-weight:700;color:#666;letter-spacing:-.01em;margin-bottom:28px}
+h1{font-size:76px;line-height:1.22;font-weight:900;letter-spacing:-.03em}
+h2{font-size:58px;line-height:1.25;font-weight:900;letter-spacing:-.03em;text-align:center}
+.mk{background:linear-gradient(transparent 10%,#ffe46b 10%,#ffe46b 92%,transparent 92%);padding:0 6px}
+.sub{font-size:30px;line-height:1.55;color:#444;margin-top:30px;font-weight:400}
+.c{text-align:center}
+.stack{position:relative;height:560px;margin-top:70px}
+.stack img{position:absolute;width:440px;border-radius:14px;box-shadow:0 26px 50px -22px rgba(0,0,0,.45);border:1px solid #e6e6e6}
+.stack img:nth-child(1){left:330px;top:40px;transform:rotate(7deg)}
+.stack img:nth-child(2){left:170px;top:0;transform:rotate(-2deg)}
+.stack img:nth-child(3){left:0;top:60px;transform:rotate(-8deg)}
+.worries{display:flex;flex-direction:column;gap:26px;margin-top:64px}
+.worry{background:#fff;border-radius:22px;padding:38px 44px;font-size:38px;font-weight:700;line-height:1.35;box-shadow:0 10px 30px -18px rgba(0,0,0,.3);position:relative}
+.worry:nth-child(2){margin-left:70px}
+.worry small{display:block;font-size:26px;font-weight:400;color:#666;margin-top:10px}
+.q{font-size:90px;line-height:.5;color:#ffd43b;font-weight:900;display:block;height:34px}
+.usps{display:flex;flex-direction:column;gap:30px;margin-top:70px}
+.usp{display:grid;grid-template-columns:110px 1fr;gap:28px;align-items:start;border-top:3px solid #151515;padding-top:30px}
+.usp .n{font-size:84px;font-weight:900;line-height:1;color:#151515}
+.usp b{display:block;font-size:42px;line-height:1.3;font-weight:900;letter-spacing:-.02em}
+.usp p{font-size:28px;line-height:1.55;color:#555;margin-top:10px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:60px}
+.grid img{width:100%;border-radius:10px;border:1px solid #e3e3e3}
+.cap{font-size:24px;color:#666;text-align:center;margin-top:26px}
+.steps{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:64px}
+.step{background:#f6f5f1;border-radius:20px;padding:34px 34px 38px}
+.step .n{display:inline-block;background:#151515;color:#fff;font-weight:900;font-size:24px;border-radius:99px;padding:4px 18px;margin-bottom:16px}
+.step b{display:block;font-size:34px;font-weight:900;line-height:1.3}
+.step p{font-size:25px;line-height:1.5;color:#555;margin-top:8px}
+table{width:100%;border-collapse:collapse;margin-top:54px;font-size:30px}
+td{padding:24px 6px;border-bottom:2px solid #e3e3e3}
+td:first-child{color:#666;width:30%}
+td:last-child{font-weight:700}
+.faq{margin-top:60px;display:flex;flex-direction:column;gap:26px}
+.faq div{border-radius:20px;background:#f6f5f1;padding:34px 40px}
+.faq b{display:block;font-size:34px;font-weight:900;margin-bottom:10px}
+.faq b::before{content:"Q. ";color:#c9a400}
+.faq p{font-size:28px;line-height:1.55;color:#444}
+.price{display:flex;flex-direction:column;gap:24px;margin-top:64px}
+.p{border:3px solid #151515;border-radius:24px;padding:38px 42px;background:#fff;position:relative}
+.p.hi{background:#ffe46b;border-color:#151515}
+.p .row{display:flex;justify-content:space-between;align-items:baseline;gap:20px}
+.p b{font-size:40px;font-weight:900}
+.p .won{font-size:44px;font-weight:900;white-space:nowrap}
+.p p{font-size:27px;line-height:1.5;color:#333;margin-top:10px}
+.p .badge{position:absolute;top:-22px;left:38px;background:#151515;color:#fff;font-size:22px;font-weight:700;border-radius:99px;padding:6px 18px}
+.cta{margin-top:70px;text-align:center;font-size:44px;font-weight:900;line-height:1.35}
+.cta small{display:block;font-size:26px;font-weight:400;color:#666;margin-top:16px}
+</style>
+</head>
+<body>
+
+<section id="s1">
+  <span class="tag">카드뉴스·숏폼 제작 · 한장공방</span>
+  <h1>사장님 인스타,<br>마지막 게시물이<br><span class="mk">3주 전</span>이죠?</h1>
+  <p class="sub">한 번 맡기면 한 달 동안 올릴 카드뉴스가 완성돼요.<br>주제 기획부터 올릴 문구까지 한장공방이 다 해요.</p>
+  <div class="stack"><img src="../cards/hygiene7b/05.jpg" alt=""><img src="../cards/hygiene7b/03.jpg" alt=""><img src="../cards/hygiene7b/01.jpg" alt=""></div>
+</section>
+
+<section id="s2" class="soft">
+  <h2>올리긴 해야 하는데<br><span class="mk">이것 때문에</span> 멈추죠</h2>
+  <div class="worries">
+    <div class="worry"><span class="q">“</span>오늘은 또 뭘 올리지?<small>주제 고민하다가 하루가 가요</small></div>
+    <div class="worry"><span class="q">“</span>직접 만들면 티가 나요<small>글씨는 작고, 첫 장에서 아무도 안 넘겨요</small></div>
+    <div class="worry"><span class="q">“</span>디자인 외주는 비싸고 느려요<small>한 장 맡기는 데 며칠씩 걸려요</small></div>
+  </div>
+</section>
+
+<section id="s3">
+  <h2>한장공방은<br><span class="mk">주제부터</span> 같이 잡아요</h2>
+  <div class="usps">
+    <div class="usp"><span class="n">1</span><div><b>주제 3개를 먼저 제안해요</b><p>업종과 손님에 맞춰 주제를 뽑아 드려요.<br>고르기만 하시면 돼요.</p></div></div>
+    <div class="usp"><span class="n">2</span><div><b>넘기고 저장하게 만드는 구성</b><p>첫 장은 멈추게, 마지막 장은 저장하게.<br>한 장에 한 문장, 휴대폰에서 잘 읽히는 큰 글씨로 만들어요.</p></div></div>
+    <div class="usp"><span class="n">3</span><div><b>올릴 문구와 해시태그까지</b><p>본문 글과 해시태그를 같이 드려요.<br>받자마자 그대로 올리면 끝이에요.</p></div></div>
+  </div>
+</section>
+
+<section id="s4" class="soft">
+  <h2>직접 만든<br><span class="mk">카드뉴스</span>예요</h2>
+  <div class="grid">
+    <img src="../cards/hygiene7b/01.jpg" alt=""><img src="../cards/hygiene7b/02.jpg" alt=""><img src="../cards/hygiene7b/03.jpg" alt="">
+    <img src="../cards/hygiene7b/04.jpg" alt=""><img src="../cards/hygiene7b/05.jpg" alt=""><img src="../cards/hygiene7b/06.jpg" alt="">
+    <img src="../cards/hygiene7b/07.jpg" alt=""><img src="../cards/hygiene7b/08.jpg" alt=""><img src="../cards/hygiene7b/09.jpg" alt="">
+  </div>
+  <p class="cap">「우리 집에서 제일 안 씻는 곳 7군데」 9장 · 1080×1080</p>
+</section>
+
+<section id="s5">
+  <h2>이렇게 <span class="mk">진행</span>돼요</h2>
+  <div class="steps">
+    <div class="step"><span class="n">1</span><b>요청서 작성</b><p>업종, 하고 싶은 말,<br>참고 계정을 적어 주세요</p></div>
+    <div class="step"><span class="n">2</span><b>주제 제안</b><p>주제 3개를 드리면<br>마음에 드는 걸 골라요</p></div>
+    <div class="step"><span class="n">3</span><b>제작</b><p>카드뉴스를 만들어<br>시안으로 보내 드려요</p></div>
+    <div class="step"><span class="n">4</span><b>수정 후 납품</b><p>이미지 파일과<br>올릴 문구를 함께 드려요</p></div>
+  </div>
+  <table>
+    <tr><td>크기</td><td>1080×1080 · 세로 1080×1350</td></tr>
+    <tr><td>파일</td><td>JPG</td></tr>
+    <tr><td>장수</td><td>1세트 5~9장</td></tr>
+    <tr><td>함께 드리는 것</td><td>본문 문구, 해시태그</td></tr>
+  </table>
+</section>
+
+<section id="s6">
+  <h2>자주 묻는 <span class="mk">질문</span></h2>
+  <div class="faq">
+    <div><b>수정은 몇 번 되나요?</b><p>패키지마다 2회까지 무료로 고쳐 드려요.</p></div>
+    <div><b>어떤 업종이든 되나요?</b><p>카페, 미용실, 학원, 1인 브랜드 모두 괜찮아요.<br>요청서에 업종을 적어 주시면 맞춰서 기획해요.</p></div>
+    <div><b>사진이 없어도 되나요?</b><p>가진 사진이 있으면 쓰고,<br>없으면 그림과 아이콘으로 구성해요.</p></div>
+    <div><b>숏폼도 같이 맡길 수 있나요?</b><p>스탠다드부터 숏폼 4편이 포함돼요.</p></div>
+  </div>
+</section>
+
+<section id="s7" class="soft">
+  <h2>먼저 <span class="mk">1세트</span>로<br>확인해 보세요</h2>
+  <div class="price">
+    <div class="p hi"><span class="badge">처음이라면</span><div class="row"><b>맛보기</b><span class="won">19,000원</span></div><p>카드뉴스 1세트(5~9장) 또는 숏폼 1편 · 수정 2회 · 2일</p></div>
+    <div class="p"><div class="row"><b>스탠다드</b><span class="won">190,000원</span></div><p>한 달 카드뉴스 4세트 + 숏폼 4편 · 수정 각 2회</p></div>
+    <div class="p"><div class="row"><b>운영 대행</b><span class="won">390,000원</span></div><p>주 3회 제작 + 올릴 문구·해시태그 + 월 1회 성과 정리</p></div>
+  </div>
+  <p class="cta">요청서에 업종만 적어 주세요<small>주제 3개를 먼저 보내 드릴게요</small></p>
+</section>
+
+</body>
+</html>
